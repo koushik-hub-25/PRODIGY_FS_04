@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialSphere</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="container nav-container">
+            <h2 class="logo">Social<span>Sphere</span></h2>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="search" placeholder="Search for creators, inspiration...">
+            </div>
+            <div class="create">
+                <div class="profile-photo">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="My Profile">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main>
+        <div class="container main-container">
+            
+            <!-- LEFT SIDEBAR -->
+            <div class="left">
+                <div class="profile">
+                    <div class="profile-photo">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80">
+                    </div>
+                    <div class="handle">
+                        <h4>Alex Intern</h4>
+                        <p class="text-muted">@alex_dev</p>
+                    </div>
+                </div>
+                
+                <!-- Sidebar Menu -->
+                <div class="sidebar">
+                    <a class="menu-item active">
+                        <span><i class="fas fa-home"></i></span><h3>Home</h3>
+                    </a>
+                    <a class="menu-item">
+                        <span><i class="fas fa-compass"></i></span><h3>Explore</h3>
+                    </a>
+                    <a class="menu-item" id="notifications">
+                        <span><i class="fas fa-bell"></i></span><h3>Notifications</h3>
+                        <span class="notification-count">9+</span>
+                    </a>
+                    <a class="menu-item">
+                        <span><i class="fas fa-envelope"></i></span><h3>Messages</h3>
+                    </a>
+                    <a class="menu-item">
+                        <span><i class="fas fa-bookmark"></i></span><h3>Bookmarks</h3>
+                    </a>
+                    <a class="menu-item">
+                        <span><i class="fas fa-cog"></i></span><h3>Settings</h3>
+                    </a>
+                </div>
+                <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Create Post</button>
+            </div>
+
+            <!-- MIDDLE FEED -->
+            <div class="middle">
+                
+                <!-- CREATE POST FORM -->
+                <form class="create-post" id="createPostForm">
+                    <div class="profile-photo">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80">
+                    </div>
+                    <input type="text" placeholder="What's on your mind, Alex?" id="postInput" required>
+                    <input type="text" placeholder="Image URL (optional)" id="imgInput" class="url-input">
+                    <button type="submit" class="btn btn-primary">Post</button>
+                </form>
+
+                <!-- FEEDS -->
+                <div class="feeds" id="feedContainer">
+                    <!-- Posts will be injected here via JS -->
+                </div>
+            </div>
+
+            <!-- RIGHT SIDEBAR -->
+            <div class="right">
+                <div class="messages">
+                    <div class="heading">
+                        <h4>Trending</h4><i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="category">
+                        <h6>#WebDevelopment</h6>
+                        <p class="text-muted">24.5k posts</p>
+                    </div>
+                    <div class="category">
+                        <h6>#ProdigyInfoTech</h6>
+                        <p class="text-muted">18.2k posts</p>
+                    </div>
+                    <div class="category">
+                        <h6>#InternLife</h6>
+                        <p class="text-muted">10k posts</p>
+                    </div>
+                </div>
+
+                <div class="friend-requests">
+                    <h4>Who to Follow</h4>
+                    
+                    <div class="request">
+                        <div class="info">
+                            <div class="profile-photo">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80">
+                            </div>
+                            <div>
+                                <h5>Sarah Design</h5>
+                                <p class="text-muted">8 mutual friends</p>
+                            </div>
+                        </div>
+                        <div class="action">
+                            <button class="btn btn-primary" onclick="toggleFollow(this)">Follow</button>
+                        </div>
+                    </div>
+
+                    <div class="request">
+                        <div class="info">
+                            <div class="profile-photo">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80">
+                            </div>
+                            <div>
+                                <h5>John Tech</h5>
+                                <p class="text-muted">2 mutual friends</p>
+                            </div>
+                        </div>
+                        <div class="action">
+                            <button class="btn btn-primary" onclick="toggleFollow(this)">Follow</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

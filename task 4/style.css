@@ -1,0 +1,277 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    --color-primary: #6c63ff;
+    --color-secondary: #ff7474;
+    --color-success: #51eb9b;
+    --color-danger: #ff7782;
+    --color-dark: #241e38;
+    --color-black: #151221;
+    --color-white: #ffffff;
+    --color-light: #f0eef6;
+    --color-gray: #9e98b3;
+    
+    --border-radius: 2rem;
+    --card-border-radius: 1rem;
+    --btn-padding: 0.6rem 2rem;
+    --search-padding: 0.6rem 1rem;
+    --card-padding: 1rem;
+}
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    list-style: none;
+    border: none;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--color-dark);
+    background: var(--color-light);
+    overflow-x: hidden;
+}
+
+/* NAVBAR */
+nav {
+    width: 100%;
+    background: var(--color-white);
+    padding: 0.7rem 0;
+    position: fixed;
+    top: 0;
+    z-index: 10;
+}
+
+.container {
+    width: 80%;
+    margin: 0 auto;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo span { color: var(--color-primary); }
+
+.search-bar {
+    background: var(--color-light);
+    border-radius: var(--border-radius);
+    padding: var(--search-padding);
+}
+
+.search-bar input {
+    background: transparent;
+    width: 30vw;
+    margin-left: 1rem;
+    color: var(--color-dark);
+}
+
+/* MAIN */
+main {
+    position: relative;
+    top: 5.4rem;
+}
+
+.main-container {
+    display: grid;
+    grid-template-columns: 18vw auto 20vw;
+    column-gap: 2rem;
+    position: relative;
+}
+
+/* LEFT SIDEBAR */
+.left {
+    height: max-content;
+    position: sticky;
+    top: 5.4rem;
+}
+
+.left .profile {
+    padding: var(--card-padding);
+    background: var(--color-white);
+    border-radius: var(--card-border-radius);
+    display: flex;
+    align-items: center;
+    column-gap: 1rem;
+    width: 100%;
+}
+
+.sidebar {
+    margin-top: 1rem;
+    background: var(--color-white);
+    border-radius: var(--card-border-radius);
+}
+
+.sidebar .menu-item {
+    display: flex;
+    align-items: center;
+    height: 4rem;
+    cursor: pointer;
+    transition: all 300ms ease;
+    position: relative;
+}
+
+.sidebar .menu-item:hover {
+    background: var(--color-light);
+}
+
+.sidebar .menu-item span {
+    font-size: 1.4rem;
+    color: var(--color-gray);
+    margin-left: 2rem;
+    position: relative;
+}
+
+.sidebar .menu-item h3 {
+    margin-left: 1.5rem;
+    font-size: 1rem;
+    color: var(--color-dark);
+}
+
+.sidebar .active {
+    background: var(--color-light);
+}
+
+.sidebar .active h3, .sidebar .active span {
+    color: var(--color-primary);
+}
+
+.sidebar .active::before {
+    content: "";
+    display: block;
+    width: 0.5rem;
+    height: 100%;
+    position: absolute;
+    background: var(--color-primary);
+}
+
+/* MIDDLE FEED */
+.create-post {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1rem;
+    background: var(--color-white);
+    padding: 0.4rem var(--card-padding);
+    border-radius: var(--border-radius);
+}
+
+.create-post input[type="text"] {
+    justify-self: start;
+    width: 100%;
+    padding-left: 1rem;
+    background: transparent;
+    color: var(--color-dark);
+    margin-right: 1rem;
+}
+
+.url-input {
+    width: 30% !important; 
+    border-left: 1px solid #ccc;
+}
+
+/* FEEDS */
+.feeds .feed {
+    background: var(--color-white);
+    border-radius: var(--card-border-radius);
+    padding: var(--card-padding);
+    margin: 1rem 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.feed .head {
+    display: flex;
+    justify-content: space-between;
+}
+
+.feed .user {
+    display: flex;
+    gap: 1rem;
+}
+
+.feed .photo {
+    border-radius: var(--card-border-radius);
+    overflow: hidden;
+    margin: 0.7rem 0;
+}
+
+.feed .photo img {
+    width: 100%;
+    display: block;
+}
+
+.feed .action-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.4rem;
+    margin: 0.6rem;
+}
+
+.interaction-buttons span {
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+.liked {
+    color: var(--color-danger) !important;
+}
+
+.caption { margin-bottom: 5px; }
+.text-muted { color: var(--color-gray); font-size: 0.8rem; }
+.btn {
+    display: inline-block;
+    padding: var(--btn-padding);
+    font-weight: 500;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all 300ms ease;
+}
+.btn-primary { background: var(--color-primary); color: white; }
+.profile-photo { width: 2.7rem; aspect-ratio: 1/1; border-radius: 50%; overflow: hidden; }
+.profile-photo img { width: 100%; }
+
+/* COMMENTS */
+.comments-sec {
+    border-top: 1px solid #eee;
+    margin-top: 10px;
+    padding-top: 10px;
+}
+.comment-input {
+    width: 100%;
+    padding: 5px;
+    border: 1px solid #eee;
+    border-radius: 5px;
+}
+
+/* RIGHT SIDEBAR */
+.right {
+    height: max-content;
+    position: sticky;
+    top: 5.4rem;
+    bottom: 0;
+}
+.messages, .friend-requests {
+    background: var(--color-white);
+    border-radius: var(--card-border-radius);
+    padding: var(--card-padding);
+    margin-bottom: 1rem;
+}
+.messages .category {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+.friend-requests .request {
+    background: var(--color-light);
+    padding: var(--card-padding);
+    border-radius: var(--card-border-radius);
+    margin-bottom: 0.7rem;
+}
+.request .info { display: flex; gap: 1rem; margin-bottom: 1rem; }
